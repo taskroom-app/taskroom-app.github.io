@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taskroom-app.github.io/sitemap.xml

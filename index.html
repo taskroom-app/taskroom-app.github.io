@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskRoom: one Windows desktop per client, hours counted for you</title>
+<meta name="description" content="Give each client a Windows desktop and TaskRoom counts the hours. Amounts at your rate, Excel export, and one key that clears your screen before you share it.">
+<link rel="canonical" href="https://taskroom-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://taskroom-app.github.io/"><link rel="alternate" hreflang="zh" href="https://taskroom-app.github.io/zh/"><link rel="alternate" hreflang="x-default" href="https://taskroom-app.github.io/">
+<link rel="icon" href="img/logo.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://taskroom-app.github.io/">
+<meta property="og:title" content="TaskRoom: one Windows desktop per client, hours counted for you"><meta property="og:description" content="Give each client a Windows desktop and TaskRoom counts the hours. Amounts at your rate, Excel export, and one key that clears your screen before you share it.">
+<meta property="og:image" content="https://taskroom-app.github.io/img/og-en.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<style>:root{--ink:#172033;--soft:#55607a;--ground:#f5f7fb;--card:#fff;--line:#dbe1ec;--blue:#0b62cf;--on:#fff;--sky:linear-gradient(112deg,#7fa5d6,#a9aedc 52%,#c9b7dc);--c0:#7b72dc;--c1:#d2572c;--c2:#1a946d}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf6;--soft:#a5b0c7;--ground:#10151f;--card:#1a2130;--line:#2d374b;--blue:#6aa9ff;--on:#0c1626;--sky:linear-gradient(112deg,#2d4a72,#454a7c 52%,#5d4a74);--c0:#a29bf2;--c1:#ee8159;--c2:#4cc39c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","PingFang SC",sans-serif}
+main,.top,footer{max-width:1180px;margin:0 auto;padding:0 24px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","PingFang SC",sans-serif;font-weight:650;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,4vw,2.95rem)}
+:lang(zh) h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+h2{font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.2}
+:lang(zh) h1,:lang(zh) h2{letter-spacing:0;line-height:1.28}
+.top{display:flex;justify-content:space-between;align-items:center;height:76px}
+.brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;font-weight:650;font-size:1.1rem}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--soft);text-decoration:none}.top nav a:hover{color:var(--ink);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:48px;align-items:center;padding:36px 0 104px}
+.lead{font-size:1.16rem;color:var(--soft);margin:22px 0 30px;max-width:34em}
+.btn{display:inline-block;background:var(--blue);color:var(--on);text-decoration:none;font-weight:600;padding:14px 26px;border-radius:8px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.fine{margin:12px 0 0;color:var(--soft);font-size:.95rem;max-width:34em}
+.pending{border-left:3px solid var(--c1);padding-left:12px}
+.alt{margin:22px 0 0}
+.demo{border-radius:16px;background:var(--sky);padding:18px 18px 12px}
+.screen{position:relative;height:216px}
+.space{position:absolute;inset:0;animation:slide .32s cubic-bezier(.2,.7,.2,1)}
+.space[hidden]{display:none}
+@keyframes slide{from{transform:translateX(36px);opacity:0}}
+.win{position:absolute;width:54%;height:158px;background:var(--card);border-radius:9px;box-shadow:0 6px 22px rgba(20,30,60,.2);padding:0 16px;overflow:hidden}
+.w0{left:3%;top:8px}.w1{right:3%;top:44px}
+.win i{display:block;font-style:normal;font-size:.8rem;line-height:32px;margin:0 -16px 14px;padding:0 16px;background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.win u{display:block;height:7px;border-radius:4px;background:var(--line);margin:0 0 11px}.win u:nth-of-type(1){width:46%;height:10px}.win u:nth-of-type(2){width:88%}.win u:nth-of-type(3){width:74%}.win u:nth-of-type(4){width:92%}
+.label{position:absolute;left:0;bottom:0;display:flex;gap:8px;align-items:center;background:var(--card);border-radius:7px;padding:5px 12px 5px 6px;font-size:.88rem;box-shadow:0 3px 12px rgba(20,30,60,.22)}
+.label b{background:var(--blue);color:var(--on);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.78rem}
+.panel{background:var(--card);border-radius:11px;margin-top:14px;padding:16px 16px 12px}
+.panel h2{font-size:1rem;letter-spacing:0;margin:0 0 10px 2px}
+.client{--c:var(--c0);display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:8px;padding:8px 12px 8px 10px;cursor:pointer}
+.c1{--c:var(--c1)}.c2{--c:var(--c2)}
+.client:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.client[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.client b{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.85rem;border:2px solid var(--c)}
+.client[aria-pressed=true] b{background:var(--c);color:var(--card)}
+.client span{flex:1;font-weight:600;line-height:1.3}.client small{display:block;font-weight:400;color:var(--soft);font-size:.86rem}
+.client output,.sum output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.sum{display:flex;gap:18px;align-items:baseline;margin:10px 0 0;padding:12px 12px 2px;border-top:1px solid var(--line)}
+.sum span{flex:1;color:var(--soft)}.sum output{font-size:1.16rem}
+.hint{margin:12px 4px 0;font-size:.88rem;color:#16203a}
+@media (prefers-color-scheme:dark){.hint{color:#e3e8f5}}
+.row{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:56px;align-items:center;padding:0 0 104px}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}.row.flip>div{order:2}.row p{color:var(--soft);margin:18px 0 0}
+.row img{width:100%;height:auto;border-radius:12px;display:block}
+kbd{font:600 .84em/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.cmp{padding:0 0 104px}.cmp>p{color:var(--soft);margin:14px 0 26px;max-width:40em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+thead th{font-weight:650}tbody td{width:24%}
+.y{color:var(--c2);font-weight:700}.n{color:var(--soft)}
+.faq{max-width:760px;padding:0 0 104px}.faq h2{margin-bottom:18px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600}details p{margin:0 0 20px;color:var(--soft)}
+.end{background:var(--sky);border-radius:16px;padding:60px 32px;text-align:center;margin-bottom:56px;color:#141d33}
+.end .btn{margin-top:24px;background:#0b3f8a;color:#fff}.end .fine{color:#1d2843;margin-left:auto;margin-right:auto}.end .pending{border:0;padding:0}
+@media (prefers-color-scheme:dark){.end{color:#fff}.end .btn{background:#fff;color:#12294d}.end .fine{color:#e6eaf6}}
+footer{display:flex;flex-wrap:wrap;gap:10px 26px;padding-bottom:44px;color:var(--soft);font-size:.94rem}footer span{flex:1 1 200px}footer a{color:inherit}
+@media (max-width:900px){.hero,.row,.row.flip{grid-template-columns:minmax(0,1fr);gap:34px}.hero{padding:20px 0 76px}.row,.cmp,.faq{padding-bottom:76px}.row.flip>div{order:0}}
+@media (max-width:520px){main,.top,footer{padding:0 16px}.demo{padding:12px 12px 10px}.screen{height:190px}.win{width:60%;height:134px}.btn{display:block;text-align:center}.end{padding:44px 20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="img/logo.png" alt="" width="32" height="32">TaskRoom</a><nav><a href="https://github.com/taskroom-app/taskroom">GitHub</a><a href="zh/" lang="zh">中文</a></nav></header>
+<main>
+<section class="hero">
+  <div class="say"><h1>One desktop per client.<br>The hours count themselves.</h1><p class="lead">TaskRoom sees which Windows desktop you are on and counts the time for that client. At the end of the month you have hours, amounts and an Excel file. No timer to start, none to forget.</p><a class="btn " href="https://apps.microsoft.com/detail/9PJR2GKVZ3GF?cid=landing-en">Get it in the Microsoft Store</a><p class="fine">Free for 30 days, then £5.99 once. No subscription.</p><p class="fine pending">Microsoft is still reviewing the public release. If the Store page does not open yet, start with the free version.</p><p class="alt"><a href="https://github.com/taskroom-app/taskroom/releases/latest">Or get the free version on GitHub</a></p></div>
+  <div class="demo" id="demo" data-unit="h|min" data-rate="65" data-cur="$" data-min="252,125,48">
+    <div class="screen" aria-hidden="true"><div class="space" data-i="0"><div class="win w0"><i>Homepage draft</i><u></u><u></u><u></u><u></u></div><div class="win w1"><i>Product texts</i><u></u><u></u><u></u><u></u></div></div><div class="space" data-i="1" hidden><div class="win w0"><i>Invoices</i><u></u><u></u><u></u><u></u></div><div class="win w1"><i>Bank statement</i><u></u><u></u><u></u><u></u></div></div><div class="space" data-i="2" hidden><div class="win w0"><i>Newsletter</i><u></u><u></u><u></u><u></u></div><div class="win w1"><i>Photos</i><u></u><u></u><u></u><u></u></div></div><div class="label"><b>1</b><span>Client A</span></div></div>
+    <div class="panel"><h2>Try it: switch client</h2><div class="clients"><button type="button" class="client c0" data-i="0" aria-pressed="true"><b>1</b><span>Client A<small>website</small></span><output>4 h 12 min</output></button><button type="button" class="client c1" data-i="1" aria-pressed="false"><b>2</b><span>Client B<small>bookkeeping</small></span><output>2 h 05 min</output></button><button type="button" class="client c2" data-i="2" aria-pressed="false"><b>3</b><span>Client C<small>newsletter</small></span><output>0 h 48 min</output></button></div>
+      <p class="sum"><span>Total</span><output id="time">7 h 05 min</output><output id="money"></output></p></div>
+    <p class="hint">Click a client or press 1, 2, 3. In this demo one second counts as one minute.</p>
+  </div>
+</section>
+<section class="row"><div><h2>At the end of the month, it is already written down</h2><p>Enter your hourly rate and TaskRoom works out the amount for each client. Export the month to Excel: one sheet with totals, one with every day.</p><p>Away for a meeting? Add that time with a few clicks. Counting pauses when the screen is locked or after 5 minutes without keyboard or mouse, and private desktops can be left out of the total.</p></div><img src="img/hours-en.webp" alt="The month view of TaskRoom: hours and amounts for three clients, hourly rate and Excel export" width="1600" height="900" loading="lazy"></section>
+<section class="row flip"><div><h2>About to share your screen? One key.</h2><p><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>X</kbd> leaves only the window you want to show. Chat, invoices and other clients’ work are out of sight. Press it again and everything is back where it was.</p><p><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>X</kbd> does the same for programs you always want private, and mutes them too.</p></div><img src="img/share-en.webp" alt="Before: four windows on the screen. After Ctrl+Alt+Shift+X: only the current window is left" width="1600" height="900" loading="lazy"></section>
+<section class="row"><div><h2>Open a client, and everything is there</h2><p>Give each desktop a list of programs, folders and web pages and open them all at once. Leave yourself a note, and it appears when you come back.</p><p>Get around without Task View: <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>\</kbd> goes back to the last desktop, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Enter</kbd> lists them all.</p></div><img src="img/switcher-en.webp" alt="The list of desktops with the time spent today on each client" width="1600" height="900" loading="lazy"></section>
+<section class="cmp"><h2>Free or full version?</h2><p>The free version is open source and has no time limit. The full version adds the two parts that save you the most work.</p><div class="scroll"><table><thead><tr><td></td><th scope="col">Free</th><th scope="col">Full version</th></tr></thead><tbody><tr><th scope="row">Hours, amounts and Excel export</th><td><span class="n" aria-label="no">–</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Open all programs and pages of a desktop at once</th><td><span class="n" aria-label="no">–</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Programs that always open on their desktop</th><td><span class="n" aria-label="no">–</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Clear the screen before sharing</th><td><span class="y" aria-label="yes">✓</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Switch, send windows, undo</th><td><span class="y" aria-label="yes">✓</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Desktop label, notes, sticky notes</th><td><span class="y" aria-label="yes">✓</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Private programs put away and muted</th><td><span class="y" aria-label="yes">✓</span></td><td><span class="y" aria-label="yes">✓</span></td></tr><tr><th scope="row">Updates</th><td>by hand</td><td>automatic</td></tr><tr><th scope="row">Price</th><td>free</td><td>£5.99 once, 30 days free</td></tr><tr><th scope="row">Where</th><td><a href="https://github.com/taskroom-app/taskroom/releases/latest">GitHub</a></td><td><a href="https://apps.microsoft.com/detail/9PJR2GKVZ3GF?cid=landing-en">Microsoft Store</a></td></tr></tbody></table></div></section>
+<section class="faq"><h2>Good to know</h2><details><summary>What do I need?</summary><p>Windows 11 version 24H2 or later on a 64-bit Intel or AMD computer. TaskRoom builds on the desktops in Windows, so after a major Windows update it may need an update too.</p></details><details><summary>Where are my hours stored?</summary><p>Only on your computer. No account, no ads, no internet connection. Uninstalling the full version also deletes the recorded hours, so export them to Excel first.</p></details><details><summary>What if I do not want it any more?</summary><p>TaskRoom never closes your programs. When you uninstall it, your windows and desktops stay as they are. Bring back programs you have put away first, so that they do not stay muted.</p></details><details><summary>Is the price the same everywhere?</summary><p>£5.99 is the price in the UK. The Microsoft Store shows the price for your country.</p></details><details><summary>Which languages does it speak?</summary><p>English, Chinese (Simplified), Japanese, Korean and Thai.</p></details></section>
+<section class="end"><h2>Let the next month count itself</h2><a class="btn light" href="https://apps.microsoft.com/detail/9PJR2GKVZ3GF?cid=landing-en">Get it in the Microsoft Store</a><p class="fine">Free for 30 days, then £5.99 once. No subscription.</p><p class="fine pending">Microsoft is still reviewing the public release. If the Store page does not open yet, start with the free version.</p></section>
+</main>
+<footer><span>© 2026 Henri Wang</span><a href="https://taskroom-app.github.io/privacy/">Privacy</a><a href="mailto:taskroomapp@outlook.com">Contact</a><a href="https://github.com/taskroom-app/taskroom">Source code of the free version</a></footer>
+<script>(function () {
+  var demo = document.getElementById('demo'), unit = demo.dataset.unit.split('|'), rate = +demo.dataset.rate, cur = demo.dataset.cur;
+  var min = demo.dataset.min.split(',').map(Number), buttons = [].slice.call(demo.querySelectorAll('.client')), spaces = [].slice.call(demo.querySelectorAll('.space'));
+  var now = 0, time = document.getElementById('time'), money = document.getElementById('money'), label = demo.querySelector('.label');
+  function text(m) { return Math.floor(m / 60) + ' ' + unit[0] + ' ' + String(m % 60).padStart(2, '0') + ' ' + unit[1]; }
+  function show() {
+    buttons.forEach(function (b, i) { b.querySelector('output').textContent = text(min[i]); });
+    var all = min.reduce(function (a, b) { return a + b; }, 0);
+    time.textContent = text(all);
+    money.textContent = cur + (all / 60 * rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function go(i) {
+    now = i;
+    buttons.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); });
+    spaces.forEach(function (s, j) { s.hidden = j !== i; });
+    label.firstChild.textContent = i + 1;
+    label.lastChild.textContent = buttons[i].querySelector('span').firstChild.textContent;
+  }
+  buttons.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
+  addEventListener('keydown', function (e) {
+    if (!e.ctrlKey && !e.altKey && !e.metaKey && /^[1-3]$/.test(e.key)) go(+e.key - 1);
+  });
+  show();
+  setInterval(function () { if (!document.hidden) { min[now]++; show(); } }, 1000);
+})();
+</script>
+</body>
+</html>
