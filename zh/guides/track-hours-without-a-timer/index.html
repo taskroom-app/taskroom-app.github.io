@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不按开始也能记工时：自由职业者的四个办法</title>
+<meta name="description" content="计时器总是忘了按。四个办法，让你月底知道给每个客户做了多久，从免费的到自动的。">
+<link rel="canonical" href="https://taskroom-app.github.io/zh/guides/track-hours-without-a-timer/">
+<link rel="alternate" hreflang="en" href="https://taskroom-app.github.io/guides/track-hours-without-a-timer/"><link rel="alternate" hreflang="zh" href="https://taskroom-app.github.io/zh/guides/track-hours-without-a-timer/">
+<link rel="icon" href="../../../img/logo.png">
+<meta property="og:type" content="article"><meta property="og:title" content="不按开始也能记工时：自由职业者的四个办法"><meta property="og:description" content="计时器总是忘了按。四个办法，让你月底知道给每个客户做了多久，从免费的到自动的。"><meta property="og:image" content="https://taskroom-app.github.io/img/og-zh.png">
+<meta name="color-scheme" content="light dark">
+<style>:root{--ink:#172033;--soft:#55607a;--ground:#f5f7fb;--card:#fff;--line:#dbe1ec;--blue:#0b62cf;--on:#fff;--sky:linear-gradient(112deg,#7fa5d6,#a9aedc 52%,#c9b7dc);--c0:#7b72dc;--c1:#d2572c;--c2:#1a946d}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf6;--soft:#a5b0c7;--ground:#10151f;--card:#1a2130;--line:#2d374b;--blue:#6aa9ff;--on:#0c1626;--sky:linear-gradient(112deg,#2d4a72,#454a7c 52%,#5d4a74);--c0:#a29bf2;--c1:#ee8159;--c2:#4cc39c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","PingFang SC",sans-serif}
+main,.top,footer{max-width:1180px;margin:0 auto;padding:0 24px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","PingFang SC",sans-serif;font-weight:650;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,4vw,2.95rem)}
+:lang(zh) h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+h2{font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.2}
+:lang(zh) h1,:lang(zh) h2{letter-spacing:0;line-height:1.28}
+.top{display:flex;justify-content:space-between;align-items:center;height:76px}
+.brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;font-weight:650;font-size:1.1rem}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--soft);text-decoration:none}.top nav a:hover{color:var(--ink);text-decoration:underline}
+.film{margin:0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0b0e19}.film figcaption{margin:10px 2px 0;color:var(--soft);font-size:.92rem}
+.row.idea{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}.demo h2{line-height:1.3}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:48px;align-items:center;padding:36px 0 104px}
+.lead{font-size:1.16rem;color:var(--soft);margin:22px 0 30px;max-width:34em}
+.btn{display:inline-block;background:var(--blue);color:var(--on);text-decoration:none;font-weight:600;padding:14px 26px;border-radius:8px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.fine{margin:12px 0 0;color:var(--soft);font-size:.95rem;max-width:34em}
+.pending{border-left:3px solid var(--c1);padding-left:12px}
+.alt{margin:22px 0 0}
+.demo{border-radius:16px;background:var(--sky);padding:18px 18px 12px}
+.screen{position:relative;height:216px}
+.space{position:absolute;inset:0;animation:slide .32s cubic-bezier(.2,.7,.2,1)}
+.space[hidden]{display:none}
+@keyframes slide{from{transform:translateX(36px);opacity:0}}
+.win{position:absolute;width:54%;height:158px;background:var(--card);border-radius:9px;box-shadow:0 6px 22px rgba(20,30,60,.2);padding:0 16px;overflow:hidden}
+.w0{left:3%;top:8px}.w1{right:3%;top:44px}
+.win i{display:block;font-style:normal;font-size:.8rem;line-height:32px;margin:0 -16px 14px;padding:0 16px;background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.win u{display:block;height:7px;border-radius:4px;background:var(--line);margin:0 0 11px}.win u:nth-of-type(1){width:46%;height:10px}.win u:nth-of-type(2){width:88%}.win u:nth-of-type(3){width:74%}.win u:nth-of-type(4){width:92%}
+.label{position:absolute;left:0;bottom:0;display:flex;gap:8px;align-items:center;background:var(--card);border-radius:7px;padding:5px 12px 5px 6px;font-size:.88rem;box-shadow:0 3px 12px rgba(20,30,60,.22)}
+.label b{background:var(--blue);color:var(--on);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.78rem}
+.panel{background:var(--card);border-radius:11px;margin-top:14px;padding:16px 16px 12px}
+.panel h2{font-size:1rem;letter-spacing:0;margin:0 0 10px 2px}
+.client{--c:var(--c0);display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:8px;padding:8px 12px 8px 10px;cursor:pointer}
+.c1{--c:var(--c1)}.c2{--c:var(--c2)}
+.client:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.client[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.client b{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.85rem;border:2px solid var(--c)}
+.client[aria-pressed=true] b{background:var(--c);color:var(--card)}
+.client span{flex:1;font-weight:600;line-height:1.3}.client small{display:block;font-weight:400;color:var(--soft);font-size:.86rem}
+.client output,.sum output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.demo .sum{display:flex;gap:18px;align-items:baseline;margin:10px 0 0;padding:12px 12px 2px;border-top:1px solid var(--line)}
+.sum span{flex:1;color:var(--soft)}.sum output{font-size:1.16rem}
+.demo .hint{margin:12px 4px 0;font-size:.88rem;color:#16203a}
+@media (prefers-color-scheme:dark){.demo .hint{color:#e3e8f5}}
+.row{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:56px;align-items:center;padding:0 0 104px}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}.row.flip>div{order:2}.row p{color:var(--soft);margin:18px 0 0}
+.row img{width:100%;height:auto;border-radius:12px;display:block}
+kbd{font:600 .84em/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.cmp{padding:0 0 104px}.cmp>p{color:var(--soft);margin:14px 0 26px;max-width:40em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+thead th{font-weight:650}tbody td{width:24%}
+.y{color:var(--c2);font-weight:700}.n{color:var(--soft)}
+.faq{max-width:760px;padding:0 0 104px}.faq h2{margin-bottom:18px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600}details p{margin:0 0 20px;color:var(--soft)}
+.end{background:var(--sky);border-radius:16px;padding:60px 32px;text-align:center;margin-bottom:56px;color:#141d33}
+.end .btn{margin-top:24px;background:#0b3f8a;color:#fff}.end .fine{color:#1d2843;margin-left:auto;margin-right:auto}.end .pending{border:0;padding:0}
+@media (prefers-color-scheme:dark){.end{color:#fff}.end .btn{background:#fff;color:#12294d}.end .fine{color:#e6eaf6}}
+footer{display:flex;flex-wrap:wrap;gap:10px 26px;padding-bottom:44px;color:var(--soft);font-size:.94rem}footer span{flex:1 1 200px}footer a{color:inherit}
+article{max-width:720px;padding:32px 0 90px}article h1{font-size:clamp(1.9rem,3.6vw,2.7rem)}article h2{font-size:1.32rem;margin:42px 0 0}article p,article ol,article ul{margin:14px 0 0}article ol,article ul{padding-left:1.35em}article li{margin:7px 0}article .lead{margin:18px 0 0}article .get{margin-top:46px;padding-top:34px;border-top:1px solid var(--line)}article .fine{margin-top:12px}.more{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.hero,.row,.row.flip,.row.idea{grid-template-columns:minmax(0,1fr);gap:34px}.hero{padding:20px 0 76px}.row,.cmp,.faq{padding-bottom:76px}.row.flip>div{order:0}}
+@media (max-width:520px){main,.top,footer{padding:0 16px}.demo{padding:12px 12px 10px}.screen{height:190px}.win{width:60%;height:134px}.btn{display:block;text-align:center}.end{padding:44px 20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../../"><img src="../../../img/logo.png" alt="" width="32" height="32">TaskRoom</a><nav><a href="https://github.com/taskroom-app/taskroom">GitHub</a><a href="../../../guides/track-hours-without-a-timer/" lang="en">English</a></nav></header>
+<main><article><h1>不按开始也能记工时：自由职业者的四个办法</h1><p class="lead">计时器要你记住两次：开始按一下，结束再按一下。一天要在几个客户之间来回切，根本记不住。下面四个办法，都不靠你记得去按。</p>
+<h2>一、每天晚上倒推一遍</h2>
+<p>日历、发出去的邮件、文件的修改时间，都是线索。每天晚上花五分钟，一个客户写一行。不花钱，两三个客户够用。千万别攒到周五一起写，那时候就是在猜了。</p>
+<h2>二、按时段算</h2>
+<p>把一天切成几段，比如 90 分钟一段，每段只给一个客户，一天只要记三四个名字。活能提前安排的人合适，整天都是零碎小事的人不合适。</p>
+<h2>三、让软件记下你用了什么程序</h2>
+<p>自动记录类的软件会记下程序名和窗口标题，事后你再分给各个客户。好处是不会漏，麻烦在于还得自己分：同一个浏览器、同一个 Word，每个客户都在用。另外要看清楚数据存在哪里，窗口标题里可能有客户不想让外人看到的名字。</p>
+<h2>四、一个客户一个桌面</h2>
+<p>Windows 11 可以开好几个桌面。把一个客户的东西都放在一个桌面上，「这段时间是给谁干的」就不用想了：你在谁的桌面，就是给谁。</p>
+<ol><li>按 <kbd>Win</kbd> <kbd>Ctrl</kbd> <kbd>D</kbd> 新建一个桌面。</li><li>按 <kbd>Win</kbd> <kbd>Tab</kbd>，右键点这个桌面，改成客户的名字。</li><li>这个桌面里只开这个客户的文件、邮件和聊天。</li><li>按 <kbd>Win</kbd> <kbd>Ctrl</kbd> <kbd>←</kbd> 或 <kbd>→</kbd> 来回切。</li></ol>
+<p>Windows 自己不会统计每个桌面用了多久。可以切换的时候随手记一下，也可以交给软件。</p>
+<h2>TaskRoom 是怎么做的</h2>
+<p>TaskRoom 是我们自己做的软件，就是给第四个办法用的。你在哪个桌面，时间就记给谁；锁屏，或者 5 分钟没碰键盘鼠标，就停；开会的时间可以补上；填好每小时收费，金额自动算，按月导出 Excel。工时只存在你的电脑上。</p>
+<p>这几种情况它不合适：两个客户的活混在同一个桌面里做，要在手机上记，或者整个团队一起记。它需要 Windows 11 24H2 或更新版本。</p>
+<div class="get"><a class="btn" href="https://apps.microsoft.com/detail/9PJR2GKVZ3GF?cid=landing-zh-guide">去微软商店下载</a><p class="fine">先免费用 30 天，之后 £5.99 一次买断，不用按月付费。</p><p class="fine pending">公开版还在等微软审核。商店页面暂时打不开的话，可以先用免费版。</p><p class="alt"><a href="https://github.com/taskroom-app/taskroom/releases/latest">或者先用 GitHub 上的免费版</a></p></div></article></main>
+<footer><span>© 2026 Henri Wang</span><a href="https://taskroom-app.github.io/privacy/">隐私政策</a><a href="mailto:taskroomapp@outlook.com">联系我们</a><a href="https://github.com/taskroom-app/taskroom">免费版源代码</a></footer>
+</body>
+</html>

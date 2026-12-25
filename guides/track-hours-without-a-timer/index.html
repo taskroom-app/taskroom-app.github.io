@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to track billable hours without starting a timer</title>
+<meta name="description" content="Timers fail because you forget them. Four ways to know at the end of the month how long you worked for each client, from free to automatic.">
+<link rel="canonical" href="https://taskroom-app.github.io/guides/track-hours-without-a-timer/">
+<link rel="alternate" hreflang="en" href="https://taskroom-app.github.io/guides/track-hours-without-a-timer/"><link rel="alternate" hreflang="zh" href="https://taskroom-app.github.io/zh/guides/track-hours-without-a-timer/">
+<link rel="icon" href="../../img/logo.png">
+<meta property="og:type" content="article"><meta property="og:title" content="How to track billable hours without starting a timer"><meta property="og:description" content="Timers fail because you forget them. Four ways to know at the end of the month how long you worked for each client, from free to automatic."><meta property="og:image" content="https://taskroom-app.github.io/img/og-en.png">
+<meta name="color-scheme" content="light dark">
+<style>:root{--ink:#172033;--soft:#55607a;--ground:#f5f7fb;--card:#fff;--line:#dbe1ec;--blue:#0b62cf;--on:#fff;--sky:linear-gradient(112deg,#7fa5d6,#a9aedc 52%,#c9b7dc);--c0:#7b72dc;--c1:#d2572c;--c2:#1a946d}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf6;--soft:#a5b0c7;--ground:#10151f;--card:#1a2130;--line:#2d374b;--blue:#6aa9ff;--on:#0c1626;--sky:linear-gradient(112deg,#2d4a72,#454a7c 52%,#5d4a74);--c0:#a29bf2;--c1:#ee8159;--c2:#4cc39c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","PingFang SC",sans-serif}
+main,.top,footer{max-width:1180px;margin:0 auto;padding:0 24px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Microsoft YaHei UI","PingFang SC",sans-serif;font-weight:650;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,4vw,2.95rem)}
+:lang(zh) h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+h2{font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.2}
+:lang(zh) h1,:lang(zh) h2{letter-spacing:0;line-height:1.28}
+.top{display:flex;justify-content:space-between;align-items:center;height:76px}
+.brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;font-weight:650;font-size:1.1rem}
+.top nav{display:flex;gap:22px}.top nav a{color:var(--soft);text-decoration:none}.top nav a:hover{color:var(--ink);text-decoration:underline}
+.film{margin:0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0b0e19}.film figcaption{margin:10px 2px 0;color:var(--soft);font-size:.92rem}
+.row.idea{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}.demo h2{line-height:1.3}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:48px;align-items:center;padding:36px 0 104px}
+.lead{font-size:1.16rem;color:var(--soft);margin:22px 0 30px;max-width:34em}
+.btn{display:inline-block;background:var(--blue);color:var(--on);text-decoration:none;font-weight:600;padding:14px 26px;border-radius:8px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.fine{margin:12px 0 0;color:var(--soft);font-size:.95rem;max-width:34em}
+.pending{border-left:3px solid var(--c1);padding-left:12px}
+.alt{margin:22px 0 0}
+.demo{border-radius:16px;background:var(--sky);padding:18px 18px 12px}
+.screen{position:relative;height:216px}
+.space{position:absolute;inset:0;animation:slide .32s cubic-bezier(.2,.7,.2,1)}
+.space[hidden]{display:none}
+@keyframes slide{from{transform:translateX(36px);opacity:0}}
+.win{position:absolute;width:54%;height:158px;background:var(--card);border-radius:9px;box-shadow:0 6px 22px rgba(20,30,60,.2);padding:0 16px;overflow:hidden}
+.w0{left:3%;top:8px}.w1{right:3%;top:44px}
+.win i{display:block;font-style:normal;font-size:.8rem;line-height:32px;margin:0 -16px 14px;padding:0 16px;background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.win u{display:block;height:7px;border-radius:4px;background:var(--line);margin:0 0 11px}.win u:nth-of-type(1){width:46%;height:10px}.win u:nth-of-type(2){width:88%}.win u:nth-of-type(3){width:74%}.win u:nth-of-type(4){width:92%}
+.label{position:absolute;left:0;bottom:0;display:flex;gap:8px;align-items:center;background:var(--card);border-radius:7px;padding:5px 12px 5px 6px;font-size:.88rem;box-shadow:0 3px 12px rgba(20,30,60,.22)}
+.label b{background:var(--blue);color:var(--on);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.78rem}
+.panel{background:var(--card);border-radius:11px;margin-top:14px;padding:16px 16px 12px}
+.panel h2{font-size:1rem;letter-spacing:0;margin:0 0 10px 2px}
+.client{--c:var(--c0);display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:8px;padding:8px 12px 8px 10px;cursor:pointer}
+.c1{--c:var(--c1)}.c2{--c:var(--c2)}
+.client:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.client[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.client b{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.85rem;border:2px solid var(--c)}
+.client[aria-pressed=true] b{background:var(--c);color:var(--card)}
+.client span{flex:1;font-weight:600;line-height:1.3}.client small{display:block;font-weight:400;color:var(--soft);font-size:.86rem}
+.client output,.sum output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.demo .sum{display:flex;gap:18px;align-items:baseline;margin:10px 0 0;padding:12px 12px 2px;border-top:1px solid var(--line)}
+.sum span{flex:1;color:var(--soft)}.sum output{font-size:1.16rem}
+.demo .hint{margin:12px 4px 0;font-size:.88rem;color:#16203a}
+@media (prefers-color-scheme:dark){.demo .hint{color:#e3e8f5}}
+.row{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:56px;align-items:center;padding:0 0 104px}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}.row.flip>div{order:2}.row p{color:var(--soft);margin:18px 0 0}
+.row img{width:100%;height:auto;border-radius:12px;display:block}
+kbd{font:600 .84em/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.cmp{padding:0 0 104px}.cmp>p{color:var(--soft);margin:14px 0 26px;max-width:40em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+thead th{font-weight:650}tbody td{width:24%}
+.y{color:var(--c2);font-weight:700}.n{color:var(--soft)}
+.faq{max-width:760px;padding:0 0 104px}.faq h2{margin-bottom:18px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600}details p{margin:0 0 20px;color:var(--soft)}
+.end{background:var(--sky);border-radius:16px;padding:60px 32px;text-align:center;margin-bottom:56px;color:#141d33}
+.end .btn{margin-top:24px;background:#0b3f8a;color:#fff}.end .fine{color:#1d2843;margin-left:auto;margin-right:auto}.end .pending{border:0;padding:0}
+@media (prefers-color-scheme:dark){.end{color:#fff}.end .btn{background:#fff;color:#12294d}.end .fine{color:#e6eaf6}}
+footer{display:flex;flex-wrap:wrap;gap:10px 26px;padding-bottom:44px;color:var(--soft);font-size:.94rem}footer span{flex:1 1 200px}footer a{color:inherit}
+article{max-width:720px;padding:32px 0 90px}article h1{font-size:clamp(1.9rem,3.6vw,2.7rem)}article h2{font-size:1.32rem;margin:42px 0 0}article p,article ol,article ul{margin:14px 0 0}article ol,article ul{padding-left:1.35em}article li{margin:7px 0}article .lead{margin:18px 0 0}article .get{margin-top:46px;padding-top:34px;border-top:1px solid var(--line)}article .fine{margin-top:12px}.more{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.hero,.row,.row.flip,.row.idea{grid-template-columns:minmax(0,1fr);gap:34px}.hero{padding:20px 0 76px}.row,.cmp,.faq{padding-bottom:76px}.row.flip>div{order:0}}
+@media (max-width:520px){main,.top,footer{padding:0 16px}.demo{padding:12px 12px 10px}.screen{height:190px}.win{width:60%;height:134px}.btn{display:block;text-align:center}.end{padding:44px 20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../../"><img src="../../img/logo.png" alt="" width="32" height="32">TaskRoom</a><nav><a href="https://github.com/taskroom-app/taskroom">GitHub</a><a href="../../zh/guides/track-hours-without-a-timer/" lang="zh">中文</a></nav></header>
+<main><article><h1>How to track billable hours without starting a timer</h1><p class="lead">A timer only works if you remember it twice: when you start and when you stop. If you switch between clients all day, you will not. Here are four ways that do not depend on it.</p>
+<h2>1. Reconstruct the day from what you already have</h2>
+<p>Your calendar, sent mail and file dates know a lot. Every evening, take five minutes and write one line per client. It is free and good enough for two or three clients. It stops working when you do it on Friday for the whole week: by then you are guessing.</p>
+<h2>2. Round to blocks</h2>
+<p>Split the day into blocks, for example 90 minutes, and give each block to one client. You only have to write down three or four names a day. This suits work you can plan. It does not suit days with many short requests.</p>
+<h2>3. Let a program watch which apps you use</h2>
+<p>Automatic trackers record the program and the window title, and you sort the list afterwards. Nothing gets lost, but the sorting remains: the same browser and the same Word belong to every client. Check where the data is stored, because window titles can contain names from confidential work.</p>
+<h2>4. Give every client a desktop</h2>
+<p>Windows 11 can have several desktops. Put everything for one client on one of them, and the question “who was this for?” answers itself: it was for the desktop you were on.</p>
+<ol><li>Press <kbd>Win</kbd> <kbd>Ctrl</kbd> <kbd>D</kbd> to create a desktop.</li><li>Press <kbd>Win</kbd> <kbd>Tab</kbd>, right-click the desktop and rename it to the client.</li><li>Open only that client’s files, mail and chat there.</li><li>Switch with <kbd>Win</kbd> <kbd>Ctrl</kbd> <kbd>←</kbd> or <kbd>→</kbd>.</li></ol>
+<p>Windows does not count the time per desktop. You can note it when you switch, or let a program do it.</p>
+<h2>How TaskRoom does it</h2>
+<p>TaskRoom is our own program, built for the fourth way. It counts the time for the desktop you are on, pauses when the screen is locked or after 5 minutes without keyboard or mouse, lets you add meetings, works out the amounts at your hourly rate and exports the month to Excel. The hours stay on your computer.</p>
+<p>It does not fit if you work for two clients on the same desktop, need to track time on a phone, or bill as a team. It needs Windows 11 24H2 or later.</p>
+<div class="get"><a class="btn" href="https://apps.microsoft.com/detail/9PJR2GKVZ3GF?cid=landing-en-guide">Get it in the Microsoft Store</a><p class="fine">Free for 30 days, then £5.99 once. No subscription.</p><p class="fine pending">Microsoft is still reviewing the public release. If the Store page does not open yet, start with the free version.</p><p class="alt"><a href="https://github.com/taskroom-app/taskroom/releases/latest">Or get the free version on GitHub</a></p></div></article></main>
+<footer><span>© 2026 Henri Wang</span><a href="https://taskroom-app.github.io/privacy/">Privacy</a><a href="mailto:taskroomapp@outlook.com">Contact</a><a href="https://github.com/taskroom-app/taskroom">Source code of the free version</a></footer>
+</body>
+</html>
